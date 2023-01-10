@@ -1,4 +1,9 @@
-public class BinaryToDecimal implements Convertable{
+package Conversion;
+
+import Conversion.Convertable;
+import Validator.BinaryValidator;
+
+public class BinaryToDecimal implements Convertable {
     BinaryValidator validator;
 
     public BinaryToDecimal() {
@@ -12,6 +17,5 @@ public class BinaryToDecimal implements Convertable{
         } else {
             throw new NumberFormatException("Given binary number is not valid!");
         }
-
     }
 }

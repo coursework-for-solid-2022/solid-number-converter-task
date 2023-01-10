@@ -1,6 +1,9 @@
-public class BinaryValidator implements Validatable{
+package Validator;
+
+public class BinaryValidator implements Validatable {
     public boolean validate(String number) {
         if ( doesNumberContainsValidDigits(number) && !isNumberOutOfRange(number)) {
+
             return true;
         }
         return false;
@@ -15,10 +18,11 @@ public class BinaryValidator implements Validatable{
     }
 
     private boolean isNumberOutOfRange(String number) {
-        long occurrencesOf1Digit = number.chars().filter(ch -> ch == '1').count();
+        char firstChar = number.charAt(0);
+        int lengthfNumber = number.length();
 
-        // if binary number consists of more than 31 '1' it exceeds int_max = 2147483647
-        if (occurrencesOf1Digit > 31 ) {
+        // then it exceeds int_max = 2147483647
+        if (lengthfNumber > 31 && firstChar == '1' ) {
             return true;
         }
         return false;

@@ -1,4 +1,8 @@
-public class DecimalToBinary implements Convertable{
+package Conversion;
+
+import Validator.DecimalValidator;
+
+public class DecimalToBinary implements Convertable {
     DecimalValidator validator;
 
     public DecimalToBinary() {

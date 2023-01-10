@@ -1,4 +1,6 @@
-public class DecimalValidator implements Validatable{
+package Validator;
+
+public class DecimalValidator implements Validatable {
     public boolean validate(String number) {
         if (!isNumberAValidInt(number)) {
             return false;

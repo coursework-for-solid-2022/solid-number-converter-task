@@ -1,3 +1,7 @@
+package StrategyMapper;
+
+import Conversion.Convertable;
+
 import java.util.*;
 
 public class StrategyMapper {
