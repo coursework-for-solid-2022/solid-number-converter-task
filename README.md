@@ -25,11 +25,11 @@ A simple number converter allowing conversion from decimal number to binary or a
     ```
   - to execute main:
     ```
-    ./main <value> <source_conversion_type> <target_conversion_type>
+    make run <value> <source_conversion_type> <target_conversion_type>
     ```
     or :
     ```
-    make run <value> <source_conversion_type> <target_conversion_type>
+    ./main <value> <source_conversion_type> <target_conversion_type>
     ```
     For example:
     ```
