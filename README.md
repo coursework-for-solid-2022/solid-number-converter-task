@@ -25,7 +25,7 @@ A simple number converter allowing conversion from decimal number to binary or a
     ```
   - to execute main:
     ```
-    make run <value> <source_conversion_type> <*target_conviersion_type*>
+    make run <value> <source_conversion_type> <target_conviersion_type>
     ```
     or :
     ```
