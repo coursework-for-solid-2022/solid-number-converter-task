@@ -8,6 +8,7 @@ A simple number converter allowing conversion from decimal number to binary or a
 
 - program is a single threaded standalone command line C++ application
 - uses Boost, installed library is required to run the program
+- for testing purpose Google Test library is used, it is required to be installed to run tests
 - parameters are passed through command line
 - proper makefile is prepared
 
@@ -55,7 +56,7 @@ A simple number converter allowing conversion from decimal number to binary or a
 
 <br />
 
-> #### Instruction used for installing **boost** and **gtest** libraries on Ubuntu:
+> #### Instruction used for installing **Boost** and **Google Test** libraries on Ubuntu:
 >
 > - https://www.how2shout.com/linux/how-to-install-boost-c-on-ubuntu-20-04-or-22-04/
 > - https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
