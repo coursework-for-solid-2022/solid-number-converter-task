@@ -14,7 +14,7 @@ public class BinaryToDecimal implements Convertable {
             int radix = 2;
             return String.valueOf(Integer.parseInt(number, radix));
         } else {
-            throw new NumberFormatException("Given binary number is not valid!");
+            throw new NumberFormatException("Given binary number is not valid! Make sure it contains only \'0\', \'1\' and is not out of range.");
         }
     }
 }

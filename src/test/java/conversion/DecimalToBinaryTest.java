@@ -28,12 +28,12 @@ public class DecimalToBinaryTest {
     @Test
     public void shouldFailWhenNegativeDecimalNumberPassed() {
         Exception exception = assertThrows(Exception.class, () -> decimalToBinary.convert(negativeDecimalNumber));
-        assertTrue(exception.getMessage().contains("Given decimal number is not valid!"));
+        assertTrue(exception.getMessage().contains("Given decimal number is not valid! Make sure it's not negative and it is in range of Integer."));
     }
 
     @Test
     public void shouldFailWhenOutOfRangeDecimalNumberPassed() {
         Exception exception = assertThrows(Exception.class, () -> decimalToBinary.convert(outOfRangeInvalidNumber));
-        assertTrue(exception.getMessage().contains("Given decimal number is not valid!"));
+        assertTrue(exception.getMessage().contains("Given decimal number is not valid! Make sure it's not negative and it is in range of Integer."));
     }
 }

@@ -13,8 +13,8 @@ public class StrategyMapper {
         this.strategies= new HashMap<>();
     }
 
-    public void addStrategyMapper(String startType, String endType, Convertable strategy) {
-        this.strategies.put(new ArrayList<>(Arrays.asList(startType, endType)), strategy);
+    public void addStrategyMapper(String typeToBeConverted, String typeAfterConversion, Convertable strategy) {
+        this.strategies.put(new ArrayList<>(Arrays.asList(typeToBeConverted, typeAfterConversion)), strategy);
     }
 
     public Convertable getStrategy(String startType, String endType) {

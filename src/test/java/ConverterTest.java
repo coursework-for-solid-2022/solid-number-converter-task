@@ -38,7 +38,7 @@ public class ConverterTest {
     @Test
     public void ConversionToBinaryShouldFailWhenPassedInvalidDecimalNumber() {
         Exception exception = assertThrows(Exception.class, () -> decimalToBinary.convert(invalidDecimalNumber));
-        assertTrue(exception.getMessage().contains("Given decimal number is not valid!"));
+        assertTrue(exception.getMessage().contains("Given decimal number is not valid! Make sure it's not negative and it is in range of Integer."));
     }
 
     @Test
@@ -49,6 +49,6 @@ public class ConverterTest {
     @Test
     public void ConversionToDecimalShouldFailWhenPassedInvalidBinaryNumber() {
         Exception exception = assertThrows(Exception.class, () -> binaryToDecimal.convert(invalidBinaryNumber));
-        assertTrue(exception.getMessage().contains("Given binary number is not valid!"));
+        assertTrue(exception.getMessage().contains("Given binary number is not valid! Make sure it contains only \'0\', \'1\' and is not out of range."));
     }
 }

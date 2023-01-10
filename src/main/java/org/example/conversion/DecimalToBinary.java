@@ -14,7 +14,7 @@ public class DecimalToBinary implements Convertable{
         if (validationResult) {
             return Integer.toBinaryString(Integer.parseInt(number));
         } else {
-            throw new NumberFormatException("Given decimal number is not valid!");
+            throw new NumberFormatException("Given decimal number is not valid! Make sure it's not negative and it is in range of Integer.");
         }
     }
 }
