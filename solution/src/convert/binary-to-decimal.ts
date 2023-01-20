@@ -1,16 +1,22 @@
 import { Convertable } from "./convertable.interface";
+import { NumberParser } from "./number-parser";
 
 export class BinaryToDecimal implements Convertable {
+
   convert(input: string): string {
-    this.checkInput(input);
-    return this.coreConvertion(input).toString();
+    if(!BinaryNumberValidator.isValid(input)) {
+      throw new Error('Wrong input');
+    }
+    const convertedValue: number = this.convertNumber(input);
+    return NumberParser.parseFromNumberToString(convertedValue);
   }
 
-  private coreConvertion(input: string): number {
+  private convertNumber(input: string): number {
     let result = 0;
     let currentIndex = 0;
     for (let i = input.length - 1; i >= 0; i--) {
-      if(input.charAt(i) === '1') {
+      const bit = input.charAt(i);
+      if(this.isBitPresent(bit)) {
         result += Math.pow(2, currentIndex);
       }
       currentIndex++;
@@ -18,22 +24,31 @@ export class BinaryToDecimal implements Convertable {
     return result;
   }
 
-  private checkInput(input: string): void {
-    if(!this.isInputValid(input)) {
-      throw new Error('Cannot parse value');
-    }
+  private isBitPresent(bit: string): boolean {
+    return bit === BinaryValues.ONE;
   }
 
-  private isInputValid(input: string): boolean {
-    for(let i = 0; i < input.length; i++) {
-      if (this.isLetterInvalid(input.charAt(i))) {
-        return false;
-      }
-    }
-    return true;
+}
+
+class BinaryNumberValidator {
+
+  static isValid(input: string): boolean {
+    return this.hasBinaryNumberFormat(input);
   }
 
-  private isLetterInvalid(letter: string): boolean {
-    return letter !== '0' && letter !== '1';
+  private static hasBinaryNumberFormat(input: string): boolean {
+    return input
+      .split('')
+      .map(letter => this.isAllowedInBinaryNumber(letter))
+      .every(value => value)
   }
+
+  private static isAllowedInBinaryNumber(letter: string): boolean {
+    return letter === BinaryValues.ZERO || letter === BinaryValues.ONE;
+  }
+}
+
+enum BinaryValues {
+  ZERO = '0',
+  ONE = '1',
 }

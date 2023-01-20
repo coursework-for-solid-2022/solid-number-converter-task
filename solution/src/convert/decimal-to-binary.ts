@@ -1,22 +1,18 @@
 import { Convertable } from "./convertable.interface";
+import { NumberParser } from "./number-parser";
 
 export class DecimalToBinary implements Convertable {
   
   convert(input: string): string {
-    const decimal: number = this.parseInputToNumber(input);
-    const bins: number[] = this.coreConvertion(decimal);
-    return this.mapConvertedArrayToString(bins);
-  }
-
-  private mapConvertedArrayToString(bins: number[]): string {
-    let result = '';
-    for (let j = bins.length - 1; j >= 0; j--){
-      result += bins[j]
+    if(!DecimalNumberValidator.isValid(input)) {
+      throw new Error('Wrong input');
     }
-    return result;
+    const decimal: number = NumberParser.parseFromStringToNumber(input);
+    const bins: number[] = this.convertNumber(decimal);
+    return NumberParser.parseArrayToString(bins);
   }
 
-  private coreConvertion(decimal: number): number[] {
+  private convertNumber(decimal: number): number[] {
     let binaryNum = [];
      while (decimal > 0) {
         binaryNum.push(decimal % 2);
@@ -25,15 +21,16 @@ export class DecimalToBinary implements Convertable {
     return binaryNum;
   }
 
-  private parseInputToNumber(input: string): number {
-    const parsedValue = Number.parseInt(input);
-    if (this.isNumberInvalid(parsedValue)) {
-      throw new Error('Cannot parse value');
-    }
-    return parsedValue;
-  }
+}
 
-  private isNumberInvalid(value: number): boolean {
-    return isNaN(value);
+class DecimalNumberValidator {
+
+  private static validChars = new Set(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+
+  static isValid(input: string): boolean {
+    return input
+      .split('')
+      .map(digit => this.validChars.has(digit))
+      .every(value => value);
   }
 }
