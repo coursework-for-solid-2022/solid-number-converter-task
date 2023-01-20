@@ -16,6 +16,15 @@ module.exports = {
     },
     resolve: {
         extensions: [ '.tsx', '.ts', '.js' ],
+        fallback: { 
+            // 👇️👇️👇️ add this 👇️👇️👇️
+            // "fs": false,
+            "os": false,
+            "path": false,
+            "util": false,
+            "child_process": false,
+            "crypto": false
+          }
     },
     output: {
         filename: 'bundle.js',

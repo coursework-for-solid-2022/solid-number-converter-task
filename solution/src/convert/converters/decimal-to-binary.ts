@@ -1,7 +1,7 @@
-import { Convertable } from "./convertable.interface";
-import { NumberParser } from "./number-parser";
+import { Converting } from "./converting.interface";
+import { NumberParser } from "../number-parser/number-parser";
 
-export class DecimalToBinary implements Convertable {
+export class DecimalToBinary implements Converting {
   
   convert(input: string): string {
     if(!DecimalNumberValidator.isValid(input)) {
